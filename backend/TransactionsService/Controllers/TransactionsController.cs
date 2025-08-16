@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using TransactionsService.Data;
 using TransactionsService.DTOs;
 using TransactionsService.Models;
+using TransactionsService.Services;
 
 namespace TransactionsService.Controllers;
 
@@ -12,11 +13,13 @@ public class TransactionsController : ControllerBase
 {
     private readonly ITransactionRepository _repo;
     private readonly IMapper _mapper;
+    private readonly IProductsClient _productsClient;
 
-    public TransactionsController(ITransactionRepository repo, IMapper mapper)
+    public TransactionsController(ITransactionRepository repo, IMapper mapper, IProductsClient productsClient)
     {
         _repo = repo;
         _mapper = mapper;
+        _productsClient = productsClient;
     }
 
     [HttpGet]
@@ -38,11 +41,30 @@ public class TransactionsController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<TransactionDto>> Create([FromBody] TransactionCreateDto dto)
     {
+        // Validar venta (decrementar stock)
+        if (dto.Type == TransactionType.Sale)
+        {
+            var (success, _, error) = await _productsClient.CheckAndDecrementStockAsync(dto.ProductId, dto.Quantity);
+            if (!success)
+            {
+                return BadRequest(new { message = "Sale rejected", error });
+            }
+        }
+
+        // Si es compra, primero persistimos y luego incrementamos stock
+        if (dto.Type == TransactionType.Purchase)
+        {
+            var (success, _, error) = await _productsClient.IncrementStockAsync(dto.ProductId, dto.Quantity);
+            if (!success)
+            {
+                return BadRequest(new { message = "Purchase rejected", error });
+            }
+        }
+
         var transaction = _mapper.Map<Transaction>(dto);
         await _repo.AddAsync(transaction);
 
-        var result = _mapper.Map<TransactionDto>(transaction);
-        return CreatedAtAction(nameof(GetById), new { id = transaction.Id }, result);
+        return CreatedAtAction(nameof(GetById), new { id = transaction.Id }, _mapper.Map<TransactionDto>(transaction));
     }
 
     [HttpDelete("{id:guid}")]
