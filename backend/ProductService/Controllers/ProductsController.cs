@@ -68,4 +68,34 @@ public class ProductsController : ControllerBase
         await _repo.DeleteAsync(id);
         return NoContent();
     }
+
+    [HttpPost("{id:guid}/check-decrement/{quantity:int}")]
+    public async Task<IActionResult> CheckAndDecrementStock(Guid id, int quantity)
+    {
+        var product = await _repo.GetByIdAsync(id);
+        if (product is null) return NotFound("Product not found");
+
+        if (product.Stock < quantity)
+        {
+            return BadRequest(new { success = false, failureReason = "Not enough stock" });
+        }
+
+        product.Stock -= quantity;
+        await _repo.UpdateAsync(product);
+
+        return Ok(new { success = true, newStock = product.Stock });
+    }
+
+    [HttpPost("{id:guid}/increment/{quantity:int}")]
+    public async Task<IActionResult> IncrementStock(Guid id, int quantity)
+    {
+        var product = await _repo.GetByIdAsync(id);
+        if (product is null) return NotFound("Product not found");
+
+        product.Stock += quantity;
+        await _repo.UpdateAsync(product);
+
+        return Ok(new { success = true, newStock = product.Stock });
+    }
+
 }
