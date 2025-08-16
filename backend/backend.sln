@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductService", "ProductService\ProductService.csproj", "{498E3490-8E2F-4B16-A183-2316DF2D2C3B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TransactionsService", "TransactionsService\TransactionsService.csproj", "{F7D67C1F-A85B-4CD4-8C8E-DB43B6D1E3EE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{498E3490-8E2F-4B16-A183-2316DF2D2C3B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{498E3490-8E2F-4B16-A183-2316DF2D2C3B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{498E3490-8E2F-4B16-A183-2316DF2D2C3B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{498E3490-8E2F-4B16-A183-2316DF2D2C3B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F7D67C1F-A85B-4CD4-8C8E-DB43B6D1E3EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F7D67C1F-A85B-4CD4-8C8E-DB43B6D1E3EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F7D67C1F-A85B-4CD4-8C8E-DB43B6D1E3EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F7D67C1F-A85B-4CD4-8C8E-DB43B6D1E3EE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
