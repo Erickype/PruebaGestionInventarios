@@ -1,0 +1,40 @@
+# This is a generated file. Not intended for manual editing.
+services:
+  productservice:
+    build:
+      context: "C:\\Repositories\\PruebaGestionInventarios"
+      dockerfile: "backend/ProductService/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net9.0/ProductService.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "productservice:dev"
+    ports: []
+    volumes:
+    - "C:\\Repositories\\PruebaGestionInventarios\\backend\\ProductService:/app:rw"
+    - "C:\\Repositories\\PruebaGestionInventarios\\backend:/src:rw"
+    - "C:\\Users\\erick\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"
+  transactionsservice:
+    build:
+      context: "C:\\Repositories\\PruebaGestionInventarios"
+      dockerfile: "backend/TransactionsService/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net9.0/TransactionsService.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "transactionsservice:dev"
+    ports: []
+    volumes:
+    - "C:\\Repositories\\PruebaGestionInventarios\\backend\\TransactionsService:/app:rw"
+    - "C:\\Repositories\\PruebaGestionInventarios\\backend:/src:rw"
+    - "C:\\Users\\erick\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"
