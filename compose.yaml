@@ -7,3 +7,9 @@
     ports:
       - "8080:8080"
 
+  transactionsservice:
+    image: transactionsservice
+    build:
+      context: .
+      dockerfile: backend/TransactionsService/Dockerfile
+
