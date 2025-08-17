@@ -11,6 +11,8 @@ import { DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Transactions } from '../../../core/services/transactions';
 import { TransactionCreateDto } from '../../../core/models/transactions';
 import { SelectModule } from 'primeng/select';
+import { ProductDto } from '../../../core/models/products';
+import { ProductsService } from '../../../core/services/products';
 
 @Component({
   selector: 'app-form-add-transaction',
@@ -20,7 +22,7 @@ import { SelectModule } from 'primeng/select';
   ],
   templateUrl: './form-add-transaction.html',
   styleUrl: './form-add-transaction.css',
-  providers: [DialogService, MessageService]
+  providers: [DialogService, MessageService, ProductsService]
 })
 export class FormAddTransaction implements OnInit {
   form: FormGroup
@@ -29,13 +31,20 @@ export class FormAddTransaction implements OnInit {
 
   transactionTypes!: any[]
 
+  products: ProductDto[] = []
+
   constructor(private fb: FormBuilder, private ref: DynamicDialogRef,
     private transactionsService: Transactions,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private productsService: ProductsService
   ) {
+    this.productsService.getProducts(1, 20).subscribe((res) => {
+      this.products = res.items
+    })
+
     this.form = this.fb.group({
       type: ['', Validators.required],
-      productId: [''],
+      productId: ['', Validators.required],
       quantity: [1, [Validators.required, Validators.min(1)]],
       unitPrice: [1, [Validators.required, Validators.min(1)]],
       detail: [''],
@@ -54,7 +63,7 @@ export class FormAddTransaction implements OnInit {
     if (this.form.valid) {
       const transaction: TransactionCreateDto = {
         type: this.form.value.type.value,
-        productId: this.form.value.productId,
+        productId: this.form.value.productId.id,
         quantity: this.form.value.quantity,
         unitPrice: this.form.value.unitPrice,
         detail: this.form.value.detail,
@@ -67,7 +76,7 @@ export class FormAddTransaction implements OnInit {
         },
         error: err => {
           const errMsg = err?.error?.message || err?.message || 'Error desconocido';
-          this.messageService.add({ severity: 'error', summary: 'Error', detail: errMsg });
+          this.messageService.add({ severity: 'error', summary: 'Error', detail: "No existe stock" });
           this.form.reset();
           this.formSubmitted = false;
         },

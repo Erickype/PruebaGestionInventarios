@@ -3,18 +3,38 @@
     <form [formGroup]="form" (ngSubmit)="onSubmit()">
         <div class="flex flex-col gap-1 pb-2">
             <p-select formControlName="type" [options]="transactionTypes" [invalid]="isInvalid('type')"
-                optionLabel="label" placeholder="Tipo" class="w-full md:w-56" />
+                optionLabel="label" placeholder="Tipo" class="w-full" />
             @if (isInvalid('type')) {
             <p-message severity="error" size="small" variant="simple">Tipo requerido</p-message>
             }
         </div>
-        <div class="flex flex-col gap-1 pb-2">
+        <div class="flex flex-col gap-1 pb-2 w-full">
+            <p-select [options]="products" formControlName="productId" optionLabel="product" [filter]="true"
+                filterBy="name" [showClear]="true" placeholder="Seleccionar producto" class="w-full">
+                <ng-template #selectedItem let-selectedOption>
+                    <div class="flex items-center gap-2">
+                        <img src={{selectedOption?.imageUrl}} style="width: 18px" />
+                        <div>{{ selectedOption.name }}</div>
+                    </div>
+                </ng-template>
+                <ng-template let-product #item>
+                    <div class="flex items-center gap-2">
+                        <img src={{product?.imageUrl}} style="width: 18px" />
+                        <div>{{ product.name }}</div>
+                    </div>
+                </ng-template>
+            </p-select>
+            @if (isInvalid('productId')) {
+            <p-message severity="error" size="small" variant="simple">Producto requerido.</p-message>
+            }
+        </div>
+        <!--         <div class="flex flex-col gap-1 pb-2">
             <input pInputText type="text" id="productId" placeholder="Producto" formControlName="productId"
                 [invalid]="isInvalid('productId')" />
             @if (isInvalid('productId')) {
             <p-message severity="error" size="small" variant="simple">Producto requerido.</p-message>
             }
-        </div>
+        </div> -->
         <div class="flex gap-1">
             <div class="flex flex-col gap-1 pb-2">
                 <span class="text-sm">Cantidad</span>
@@ -27,7 +47,7 @@
                 <span class="text-sm">Precio U.</span>
                 <p-inputnumber inputId="unitPrice" formControlName="unitPrice" [invalid]="isInvalid('unitPrice')" />
                 @if (isInvalid('unitPrice')) {
-                <p-message severity="error" size="small" variant="simple">Precio requirido.</p-message>
+                <p-message severity="error" size="small" variant="simple">Precio requerido.</p-message>
                 }
             </div>
         </div>
