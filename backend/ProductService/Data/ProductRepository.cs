@@ -48,7 +48,7 @@ public class ProductRepository : IProductRepository
         var totalItems = await query.CountAsync(cancellationToken);
 
         var items = await query
-            .OrderBy(p => p.Name)
+            .OrderByDescending(p => p.CreatedAt)
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
