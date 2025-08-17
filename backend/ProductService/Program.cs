@@ -4,7 +4,7 @@ using ProductService.Profiles;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// Add services to the container.   
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -15,9 +15,9 @@ builder.Services.AddAutoMapper(cfg => cfg.AddProfile<ProductProfile>());
 builder.Services.AddControllers();
 
 //DB
-/*builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));*/
-builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("InMemoryDatabase"));
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+//builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("InMemoryDatabase"));
 
 //DI
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
@@ -25,7 +25,7 @@ builder.Services.AddScoped<IProductRepository, ProductRepository>();
 var app = builder.Build();
 
 //PrepareInMemDb
-PrepareDb.PreparePopulation(app);
+//PrepareDb.PreparePopulation(app);
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

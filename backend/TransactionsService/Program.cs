@@ -10,13 +10,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 
 // PostgreSQL
-/*builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));*/
-builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("InMemoryDatabase"));
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+//builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("InMemoryDatabase"));
 
 builder.Services.AddHttpClient<IProductsClient, ProductsClient>(client =>
 {
-    // URL del microservicio de productos (ajusta según tu Docker compose o settings)
+    // URL del microservicio de productos (ajusta segï¿½n tu Docker compose o settings)
     client.BaseAddress = new Uri(builder.Configuration["Services:Products:BaseUrl"]!);
 });
 
