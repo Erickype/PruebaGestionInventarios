@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
+using Shared.Pagination;
 using TransactionsService.Data;
 using TransactionsService.DTOs;
 using TransactionsService.Models;
@@ -23,10 +24,24 @@ public class TransactionsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<TransactionDto>>> GetAll()
+    public async Task<ActionResult<PagedResult<TransactionDto>>> GetAll(
+        [FromQuery] TransactionFilterDto filter)
     {
-        var transactions = await _repo.GetAllAsync();
-        return Ok(_mapper.Map<IEnumerable<TransactionDto>>(transactions));
+        var result = await _repo.GetFilteredAsync(
+            filter.ProductId,
+            filter.Type,
+            filter.DateFrom,
+            filter.DateTo,
+            filter.PageNumber,
+            filter.PageSize);
+
+        return Ok(new PagedResult<TransactionDto>
+        {
+            Items = _mapper.Map<IEnumerable<TransactionDto>>(result.Items),
+            PageNumber = result.PageNumber,
+            PageSize = result.PageSize,
+            TotalItems = result.TotalItems
+        });
     }
 
     [HttpGet("{id:guid}")]
