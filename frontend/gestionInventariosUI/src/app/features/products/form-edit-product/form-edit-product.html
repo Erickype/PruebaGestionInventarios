@@ -1,0 +1,48 @@
+<p-toast></p-toast>
+<div class="card flex justify-center">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="flex flex-col gap-1 pb-2">
+            <input pInputText type="text" id="name" placeholder="Nombre" formControlName="name"
+                [invalid]="isInvalid('name')" />
+            @if (isInvalid('name')) {
+            <p-message severity="error" size="small" variant="simple">Nombre requerido.</p-message>
+            }
+        </div>
+        <div class="flex flex-col gap-1 pb-2">
+            <input pInputText type="text" id="description" placeholder="Descripción" formControlName="description"
+                [invalid]="isInvalid('description')" />
+        </div>
+        <div class="flex flex-col gap-1 pb-2">
+            <input pInputText type="text" id="category" placeholder="Categoría" formControlName="category"
+                [invalid]="isInvalid('category')" />
+            @if (isInvalid('category')) {
+            <p-message severity="error" size="small" variant="simple">Categoría requerida.</p-message>
+            }
+        </div>
+        <div class="flex flex-col gap-1 pb-2">
+            <input pInputText type="url" id="imageURL" placeholder="Imagen URL" formControlName="imageURL"
+                [invalid]="isInvalid('imageURL')" />
+            @if (isInvalid('imageURL')) {
+            <p-message severity="error" size="small" variant="simple">Imagen requerida.</p-message>
+            }
+        </div>
+        <div class="flex gap-1">
+            <div class="flex flex-col gap-1 pb-2">
+                <span class="text-sm">Precio</span>
+                <p-inputnumber inputId="price" formControlName="price" [invalid]="isInvalid('price')" />
+                @if (isInvalid('price')) {
+                <p-message severity="error" size="small" variant="simple">Precio requerido.</p-message>
+                }
+            </div>
+            <div class="flex flex-col gap-1 pb-2">
+                <span class="text-sm">Stock</span>
+                <p-inputnumber inputId="stock" formControlName="stock" [invalid]="isInvalid('stock')" />
+                @if (isInvalid('stock')) {
+                <p-message severity="error" size="small" variant="simple">Stock requerido.</p-message>
+                }
+            </div>
+        </div>
+        <button pButton class="w-full" severity="secondary" type="submit" [disabled]="!form.valid"><span
+                pButtonLabel>Actualizar</span></button>
+    </form>
+</div>

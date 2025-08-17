@@ -14,6 +14,7 @@ import { FormAddProduct } from '../form-add-product/form-add-product';
 
 import { MessageService } from 'primeng/api';
 import { Toast } from 'primeng/toast';
+import { FormEditProduct } from '../form-edit-product/form-edit-product';
 
 @Component({
   selector: 'app-product-list',
@@ -66,6 +67,29 @@ export class ProductList implements OnInit, OnDestroy {
     this.ref.onClose.subscribe((product: ProductDto) => {
       if (product) {
         this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Producto creado: ' + product.name });
+
+        this.productsService.getProducts(1, this.pagination!.pageSize)
+          .subscribe(response => {
+            this.pagination = response;
+            this.products = response.items;
+            this.totalItems = response.totalItems;
+          });
+      }
+    });
+  }
+
+  editDlg(product: ProductDto) {
+    this.ref = this.dialogService.open(FormEditProduct, {
+      header: 'Editar producto',
+      closable: true,
+      modal: true,
+      inputValues: {
+        product: product
+      }
+    });
+    this.ref.onClose.subscribe((success: boolean) => {
+      if (success) {
+        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Producto actualizado: ' + product.name });
 
         this.productsService.getProducts(1, this.pagination!.pageSize)
           .subscribe(response => {
