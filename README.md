@@ -1,3 +1,45 @@
+# ​ Guía de Ejecución — Backend y Frontend (Local)
+
+# 1. Requisitos
+
+Para ejecutar el proyecto localmente, necesitas:
+
+- **.NET 9 SDK** instalado: la versión estándar.  
+- **Node.js** (versión ≥ 18) y **Angular CLI compatible con Angular 18**.  
+- **Docker + Docker Compose** (para levantar únicamente la base de datos Postgres descrita en el `docker-compose.yml`).
+
+---
+
+# 2. Ejecución del Backend (.NET 9 APIs)
+
+### Levantar solo la base de datos
+
+```
+docker compose up -d postgresDBInventory
+```
+
+### Microservicio Productos
+```
+cd .\backend\ProductService\
+dotnet run
+# Predeterminado: http://localhost:5182
+```
+
+### Microservicio Transacciones
+```
+cd .\backend\TransactionsService\
+dotnet run
+# Predeterminado: http://localhost:5296
+```
+
+## 2. Ejecución del frontend (Angular 18)
+```
+cd .\frontend\gestionInventariosUI\
+npm install
+ng serve --open
+```
+
+
 # Documentación del Sistema — UI
 
 Esta documentación muestra los flujos principales de la aplicación, con capturas para ilustrar cada paso.
