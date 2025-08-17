@@ -34,7 +34,7 @@ public class ProductRepository : IProductRepository
             query = query.Where(p => p.Name.ToLower().Contains(name.ToLower()));
 
         if (!string.IsNullOrWhiteSpace(category))
-            query = query.Where(p => p.Category == category);
+            query = query.Where(p => p.Category.ToLower().Contains(category.ToLower()));
 
         if (minPrice.HasValue)
             query = query.Where(p => p.Price >= minPrice.Value);
