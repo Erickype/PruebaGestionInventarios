@@ -22,6 +22,18 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 //DI
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
+//CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngClient", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:4200") // Cambia al origen de tu frontend
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
 
 //PrepareInMemDb
@@ -34,6 +46,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors("AllowAngClient");
 app.MapControllers();
 
 app.Run();
