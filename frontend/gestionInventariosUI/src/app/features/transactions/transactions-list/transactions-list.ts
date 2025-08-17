@@ -12,6 +12,7 @@ import { PagedResult } from '../../../core/models/shared';
 import { TransactionDto } from '../../../core/models/transactions';
 import { Transactions } from '../../../core/services/transactions';
 import { SelectModule } from 'primeng/select';
+import { FormAddTransaction } from '../form-add-transaction/form-add-transaction';
 
 @Component({
   selector: 'app-transactions-list',
@@ -50,7 +51,23 @@ export class TransactionsList implements OnInit {
   }
 
   addDlg() {
+    this.ref = this.dialogService.open(FormAddTransaction, {
+      header: 'Nueva transacción',
+      closable: true,
+      modal: true,
+    });
+    this.ref.onClose.subscribe((transaction: TransactionDto) => {
+      if (transaction) {
+        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Transacción creada: ' + transaction.date });
 
+        this.transactionsService.getTransactions(1, this.pagination!.pageSize)
+          .subscribe(response => {
+            this.pagination = response;
+            this.transactions = response.items;
+            this.totalItems = response.totalItems;
+          });
+      }
+    });
   }
 
   editDlg(transaction: TransactionDto) { }

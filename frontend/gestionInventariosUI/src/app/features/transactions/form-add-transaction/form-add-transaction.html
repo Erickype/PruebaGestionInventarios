@@ -1,0 +1,41 @@
+<p-toast></p-toast>
+<div class="card flex justify-center">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="flex flex-col gap-1 pb-2">
+            <p-select formControlName="type" [options]="transactionTypes" [invalid]="isInvalid('type')"
+                optionLabel="label" placeholder="Tipo" class="w-full md:w-56" />
+            @if (isInvalid('type')) {
+            <p-message severity="error" size="small" variant="simple">Tipo requerido</p-message>
+            }
+        </div>
+        <div class="flex flex-col gap-1 pb-2">
+            <input pInputText type="text" id="productId" placeholder="Producto" formControlName="productId"
+                [invalid]="isInvalid('productId')" />
+            @if (isInvalid('productId')) {
+            <p-message severity="error" size="small" variant="simple">Producto requerido.</p-message>
+            }
+        </div>
+        <div class="flex gap-1">
+            <div class="flex flex-col gap-1 pb-2">
+                <span class="text-sm">Cantidad</span>
+                <p-inputnumber inputId="quantity" formControlName="quantity" [invalid]="isInvalid('quantity')" />
+                @if (isInvalid('quantity')) {
+                <p-message severity="error" size="small" variant="simple">Cantidad requerida.</p-message>
+                }
+            </div>
+            <div class="flex flex-col gap-1 pb-2">
+                <span class="text-sm">Precio U.</span>
+                <p-inputnumber inputId="unitPrice" formControlName="unitPrice" [invalid]="isInvalid('unitPrice')" />
+                @if (isInvalid('unitPrice')) {
+                <p-message severity="error" size="small" variant="simple">Precio requirido.</p-message>
+                }
+            </div>
+        </div>
+        <div class="flex flex-col gap-1 pb-2">
+            <input pInputText type="text" id="detail" placeholder="Detalle" formControlName="detail"
+                [invalid]="isInvalid('detail')" />
+        </div>
+        <button pButton class="w-full" severity="secondary" type="submit" [disabled]="!form.valid"><span
+                pButtonLabel>Crear</span></button>
+    </form>
+</div>
