@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ProductService.Data;
 using ProductService.DTOs;
 using ProductService.Models;
+using Shared.Pagination;
 
 namespace ProductService.Controllers;
 
@@ -20,10 +21,25 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<ProductDto>>> GetAll()
+    public async Task<ActionResult<PagedResult<ProductDto>>> GetAll(
+        [FromQuery] ProductFilterDto filter)
     {
-        var products = await _repo.GetAllAsync();
-        return Ok(_mapper.Map<IEnumerable<ProductDto>>(products));
+        var result = await _repo.GetFilteredAsync(
+            filter.Name,
+            filter.Category,
+            filter.MinPrice,
+            filter.MaxPrice,
+            filter.InStock,
+            filter.PageNumber,
+            filter.PageSize);
+
+        return Ok(new PagedResult<ProductDto>
+        {
+            Items = _mapper.Map<IEnumerable<ProductDto>>(result.Items),
+            PageNumber = result.PageNumber,
+            PageSize = result.PageSize,
+            TotalItems = result.TotalItems
+        });
     }
 
     [HttpGet("{id:guid}")]
