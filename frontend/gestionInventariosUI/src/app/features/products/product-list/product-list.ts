@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { TagModule } from 'primeng/tag';
 import { RatingModule } from 'primeng/rating';
@@ -8,28 +8,45 @@ import { ProductsService } from '../../../core/services/products';
 import { ProductDto } from '../../../core/models/products';
 import { PagedResult } from '../../../core/models/shared';
 import { BadgeModule } from 'primeng/badge';
-import { InputNumber } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
+import { DynamicDialogModule, DialogService, DynamicDialogRef } from 'primeng/dynamicdialog';
+import { FormAddProduct } from '../form-add-product/form-add-product';
+
+import { MessageService } from 'primeng/api';
+import { Toast } from 'primeng/toast';
 
 @Component({
   selector: 'app-product-list',
   imports: [
     TableModule,
     TagModule,
-    RatingModule, ButtonModule, CommonModule, BadgeModule, InputNumber,
-    FormsModule
+    RatingModule, ButtonModule, CommonModule, BadgeModule,
+    FormsModule,
+    DynamicDialogModule,
+    ButtonModule,
+    Toast
   ],
-  providers: [ProductsService],
+  providers: [ProductsService, DialogService, MessageService],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css'
 })
-export class ProductList implements OnInit {
+export class ProductList implements OnInit, OnDestroy {
   pagination?: PagedResult<ProductDto>
   products: ProductDto[] = []
   totalItems: number = 0
   initialRows = 3
 
-  constructor(private productsService: ProductsService) { }
+  ref: DynamicDialogRef | undefined;
+
+  constructor(private productsService: ProductsService, public dialogService: DialogService,
+    private messageService: MessageService
+  ) { }
+
+  ngOnDestroy(): void {
+    if (this.ref) {
+      this.ref.close();
+    }
+  }
 
   ngOnInit(): void {
     this.productsService.getProducts(1, this.initialRows)
@@ -38,6 +55,26 @@ export class ProductList implements OnInit {
         this.products = response.items;
         this.totalItems = response.totalItems;
       });
+  }
+
+  addDlg() {
+    this.ref = this.dialogService.open(FormAddProduct, {
+      header: 'Nuevo producto',
+      closable: true,
+      modal: true,
+    });
+    this.ref.onClose.subscribe((product: ProductDto) => {
+      if (product) {
+        this.messageService.add({ severity: 'success', summary: 'Success', detail: 'Producto creado: ' + product.name });
+
+        this.productsService.getProducts(1, this.pagination!.pageSize)
+          .subscribe(response => {
+            this.pagination = response;
+            this.products = response.items;
+            this.totalItems = response.totalItems;
+          });
+      }
+    });
   }
 
   fetchData($event: TableLazyLoadEvent) {
@@ -54,7 +91,7 @@ export class ProductList implements OnInit {
     const category = filters?.['category'] as any;
     const minPrice = filters?.['minPrice'] as any;
     const maxPrice = filters?.['maxPrice'] as any;
-    const inStock = filters?.['inStock'] as any;    
+    const inStock = filters?.['inStock'] as any;
 
     this.productsService.getProducts(page, $event.rows!,
       name?.value, category?.value, minPrice?.value, maxPrice?.value, inStock?.value)

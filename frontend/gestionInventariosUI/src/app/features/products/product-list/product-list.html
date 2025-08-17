@@ -1,3 +1,4 @@
+<p-toast></p-toast>
 <div class="card">
     <p-table [value]="products" [paginator]="true" [rows]="initialRows" [lazy]="true" (onLazyLoad)="fetchData($event)"
         [totalRecords]="totalItems" [rowsPerPageOptions]="[1, 2, 3]"
@@ -6,7 +7,7 @@
         <ng-template #caption>
             <div class="flex items-center justify-between">
                 <span class="text-xl font-bold">Productos</span>
-                <p-button icon="pi pi-plus" rounded raised />
+                <p-button icon="pi pi-plus" (onClick)="addDlg()" rounded raised />
             </div>
         </ng-template>
         <ng-template #header>
