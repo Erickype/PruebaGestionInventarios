@@ -8,10 +8,17 @@ import { ProductsService } from '../../../core/services/products';
 import { ProductDto } from '../../../core/models/products';
 import { PagedResult } from '../../../core/models/shared';
 import { BadgeModule } from 'primeng/badge';
+import { InputNumber } from 'primeng/inputnumber';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-product-list',
-  imports: [TableModule, TagModule, RatingModule, ButtonModule, CommonModule, BadgeModule],
+  imports: [
+    TableModule,
+    TagModule,
+    RatingModule, ButtonModule, CommonModule, BadgeModule, InputNumber,
+    FormsModule
+  ],
   providers: [ProductsService],
   templateUrl: './product-list.html',
   styleUrl: './product-list.css'
@@ -42,7 +49,15 @@ export class ProductList implements OnInit {
       }
     }
 
-    this.productsService.getProducts(page, $event.rows!)
+    const filters = $event.filters
+    const name = filters?.['name'] as any;
+    const category = filters?.['category'] as any;
+    const minPrice = filters?.['minPrice'] as any;
+    const maxPrice = filters?.['maxPrice'] as any;
+    const inStock = filters?.['inStock'] as any;    
+
+    this.productsService.getProducts(page, $event.rows!,
+      name?.value, category?.value, minPrice?.value, maxPrice?.value, inStock?.value)
       .subscribe(response => {
         this.pagination = response;
         this.products = response.items;

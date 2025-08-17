@@ -1,18 +1,12 @@
 <div class="card">
-    <p-table [value]="products" 
-        [paginator]="true"
-        [rows]="initialRows"
-        [lazy]="true"
-        (onLazyLoad)="fetchData($event)"
-        [totalRecords]="totalItems"
-        [rowsPerPageOptions]="[1, 2, 3]"
+    <p-table [value]="products" [paginator]="true" [rows]="initialRows" [lazy]="true" (onLazyLoad)="fetchData($event)"
+        [totalRecords]="totalItems" [rowsPerPageOptions]="[1, 2, 3]"
         currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} resultados"
-        [showCurrentPageReport]="true"
-    >
+        [showCurrentPageReport]="true">
         <ng-template #caption>
             <div class="flex items-center justify-between">
                 <span class="text-xl font-bold">Productos</span>
-                <p-button icon="pi pi-refresh" rounded raised />
+                <p-button icon="pi pi-plus" rounded raised />
             </div>
         </ng-template>
         <ng-template #header>
@@ -22,6 +16,27 @@
                 <th>Precio Unitario</th>
                 <th>Categoría</th>
                 <th>Stock</th>
+            </tr>
+            <tr>
+                <th>
+                    <p-columnFilter type="text" field="name" placeholder="Buscar" ariaLabel="Filter Name"
+                        filterOn="input" showMenu="false"></p-columnFilter>
+                </th>
+                <th></th>
+                <th>
+                    <span class="text-sm">Precio mínimo</span>
+                    <p-columnFilter type="numeric" field="minPrice" showMenu="false"></p-columnFilter>
+                    <span class="text-sm">Precio máximo</span>
+                    <p-columnFilter type="numeric" field="maxPrice" showMenu="false"></p-columnFilter>
+                </th>
+                <th>
+                    <p-columnFilter type="text" field="category" placeholder="Buscar" ariaLabel="Filter category"
+                        filterOn="input" showMenu="false"></p-columnFilter>
+                </th>
+                <th>
+                    <p-columnFilter type="boolean" field="inStock"></p-columnFilter>
+                </th>
+
             </tr>
         </ng-template>
         <ng-template #body let-product>
