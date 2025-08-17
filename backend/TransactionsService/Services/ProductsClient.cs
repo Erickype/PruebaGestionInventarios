@@ -1,4 +1,6 @@
-﻿namespace TransactionsService.Services;
+﻿using TransactionsService.DTOs;
+
+namespace TransactionsService.Services;
 
 public class ProductsClient: IProductsClient
 {
@@ -41,6 +43,15 @@ public class ProductsClient: IProductsClient
         var result = await response.Content.ReadFromJsonAsync<StockAdjustmentResult>(cancellationToken: cancellationToken);
         return (result?.Success ?? false, result?.NewStock ?? 0, result?.FailureReason);
     }
+    
+    public async Task<ProductDto?> GetProductByIdAsync(Guid productId, CancellationToken cancellationToken = default)
+    {
+        var response = await _http.GetAsync($"/api/products/{productId}", cancellationToken);
+        if (!response.IsSuccessStatusCode)
+            return null;
+        return await response.Content.ReadFromJsonAsync<ProductDto>(cancellationToken: cancellationToken);
+    }
+
 }
 
 internal record StockAdjustmentResult(bool Success, int NewStock, string? FailureReason);

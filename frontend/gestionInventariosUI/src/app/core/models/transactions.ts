@@ -1,3 +1,5 @@
+import { ProductDto } from "./products";
+
 export interface TransactionDto {
   id: string;
   date: string;
@@ -7,6 +9,8 @@ export interface TransactionDto {
   unitPrice: number;
   totalPrice: number;
   detail?: string;
+
+  product: ProductDto
 }
 
 export interface TransactionCreateDto {

@@ -34,14 +34,32 @@ public class TransactionsController : ControllerBase
             filter.DateTo,
             filter.PageNumber,
             filter.PageSize);
-
-        return Ok(new PagedResult<TransactionDto>
+        var results = new PagedResult<TransactionDto>
         {
             Items = _mapper.Map<IEnumerable<TransactionDto>>(result.Items),
             PageNumber = result.PageNumber,
             PageSize = result.PageSize,
             TotalItems = result.TotalItems
-        });
+        };
+        foreach (var item in results.Items)
+        {
+            var productDto = await _productsClient.GetProductByIdAsync(item.ProductId);
+            if (productDto == null)
+            {
+                item.Product = null;
+            }
+            else
+            {
+                item.Product = new ProductDto
+                {
+                    Id = productDto.Id,
+                    Name = productDto.Name,
+                    Price = productDto.Price,
+                    ImageUrl = productDto.ImageUrl
+                };
+            }
+        };
+        return Ok(results);
     }
 
     [HttpGet("{id:guid}")]

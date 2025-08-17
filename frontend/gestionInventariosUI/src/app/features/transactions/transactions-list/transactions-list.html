@@ -56,7 +56,7 @@
         <ng-template #body let-transaction>
             <tr>
                 <td>{{ transaction.date | date}}</td>
-                <td class="flex items-center justify-start">
+                <td class="flex items-center justify-start h-24">
                     @if (transaction.type == 1) {
                     <span>Compra</span>
                     <i class="pi pi-cart-plus" style="color: slateblue"></i>
@@ -65,7 +65,15 @@
                     <i class="pi pi-cart-minus" style="color: green"></i>
                     }
                 </td>
-                <td>{{ transaction.productId }}</td>
+                <td>
+                    <div class="flex gap-2">
+                        <img [src]="transaction.product.imageUrl" [alt]="transaction.product.name"
+                            class="w-12 rounded" />
+                        <span>
+                            {{ transaction.product.name }}
+                        </span>
+                    </div>
+                </td>
                 <td>{{ transaction.quantity }}</td>
                 <td>{{ transaction.unitPrice | currency:'USD' }}</td>
                 <td>{{ transaction.totalPrice | currency:'USD' }}</td>
